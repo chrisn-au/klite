@@ -5,6 +5,10 @@ namespace KLite.Services;
 
 public static class ScreenCaptureService
 {
+    /// <summary>
+    /// Captures the entire virtual screen (all monitors) into a single bitmap.
+    /// Throws <see cref="System.ComponentModel.Win32Exception"/> on secure desktop / lock screen.
+    /// </summary>
     public static Bitmap? CaptureAllScreens()
     {
         var virtualScreen = SystemInformation.VirtualScreen;
@@ -12,9 +16,17 @@ public static class ScreenCaptureService
             return null;
 
         var bitmap = new Bitmap(virtualScreen.Width, virtualScreen.Height);
-        using var graphics = Graphics.FromImage(bitmap);
-        graphics.CopyFromScreen(virtualScreen.Left, virtualScreen.Top, 0, 0, virtualScreen.Size);
-        return bitmap;
+        try
+        {
+            using var graphics = Graphics.FromImage(bitmap);
+            graphics.CopyFromScreen(virtualScreen.Left, virtualScreen.Top, 0, 0, virtualScreen.Size);
+            return bitmap;
+        }
+        catch
+        {
+            bitmap.Dispose();
+            throw;
+        }
     }
 
     public static Bitmap CropBitmap(Bitmap source, System.Windows.Rect region)

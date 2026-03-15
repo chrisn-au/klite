@@ -29,6 +29,22 @@
                   Content="Keep line breaks in captured text"
                   Margin="0,0,0,10" />
 
+        <!-- Clipboard Auto-Clear -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+            <CheckBox x:Name="AutoClearCheckBox"
+                      Content="Auto-clear clipboard after"
+                      VerticalAlignment="Center"
+                      Checked="AutoClearCheckBox_Changed"
+                      Unchecked="AutoClearCheckBox_Changed" />
+            <TextBox x:Name="AutoClearSecondsTextBox"
+                     Width="40" Margin="6,0,6,0" Padding="4,2"
+                     VerticalAlignment="Center"
+                     IsEnabled="False" />
+            <TextBlock Text="seconds" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Text="Prevents sensitive text from lingering on the clipboard"
+                   FontSize="11" Foreground="Gray" Margin="0,0,0,10" />
+
         <!-- Launch on Startup -->
         <CheckBox x:Name="LaunchOnStartupCheckBox"
                   Content="Launch on Windows startup"

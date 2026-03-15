@@ -40,7 +40,7 @@ Works on anything — images, PDFs, menus, dialogs, websites, videos — if you 
 
 If you have Git installed:
 ```
-git clone https://github.com/chrishome/klite.git
+git clone https://github.com/chrisn-au/klite.git
 cd klite
 ```
 
@@ -104,6 +104,7 @@ Right-click the blue **K** icon in the system tray. You'll see:
 |---|---|
 | **Capture Hotkey** | Click the box, then press your preferred key combination (e.g. `Ctrl + Shift + Q`). Must include at least one modifier key (Ctrl, Shift, Alt, or Win). |
 | **Keep line breaks** | When checked, captured text preserves paragraph breaks. When unchecked, everything becomes one continuous line — useful for copying from multi-column layouts. |
+| **Auto-clear clipboard** | When checked, the clipboard is automatically wiped after the specified number of seconds. Prevents sensitive text (passwords, private info) from lingering. Default: off. |
 | **Launch on Windows startup** | When checked, K-Lite will start automatically when you log in. |
 
 ---
@@ -157,7 +158,7 @@ klite/
 The Windows OCR engine needs at least one language pack installed. Go to **Windows Settings → Time & Language → Language & Region** and make sure you have a language installed (English is usually there by default).
 
 **The hotkey doesn't work**
-Another app might be using the same key combination. Open K-Lite settings and change the hotkey to something else.
+Another app might be using the same key combination. K-Lite will show a notification at startup if this happens. Open K-Lite settings and change the hotkey to something else.
 
 **The overlay appears but text comes out garbled**
 OCR works best on clear, high-contrast text. Very small text, stylized fonts, or text on busy backgrounds may not convert cleanly. Try capturing a larger area or zooming in first.

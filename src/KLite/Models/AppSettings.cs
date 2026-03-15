@@ -11,4 +11,7 @@ public class AppSettings
     public bool KeepLineBreaks { get; set; } = true;
 
     public bool LaunchOnStartup { get; set; }
+
+    /// <summary>Seconds after which the clipboard is auto-cleared. 0 = disabled.</summary>
+    public int ClipboardAutoClearSeconds { get; set; }
 }

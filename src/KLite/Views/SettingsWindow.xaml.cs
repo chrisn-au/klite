@@ -23,6 +23,12 @@ public partial class SettingsWindow : Window
         HotkeyTextBox.Text = FormatHotkey(_pendingModifiers, _pendingKey);
         KeepLineBreaksCheckBox.IsChecked = settingsService.Settings.KeepLineBreaks;
         LaunchOnStartupCheckBox.IsChecked = settingsService.Settings.LaunchOnStartup;
+
+        // Clipboard auto-clear
+        var clearSeconds = settingsService.Settings.ClipboardAutoClearSeconds;
+        AutoClearCheckBox.IsChecked = clearSeconds > 0;
+        AutoClearSecondsTextBox.Text = clearSeconds > 0 ? clearSeconds.ToString() : "30";
+        AutoClearSecondsTextBox.IsEnabled = clearSeconds > 0;
     }
 
     private void HotkeyTextBox_PreviewKeyDown(object sender, KeyEventArgs e)
@@ -62,11 +68,28 @@ public partial class SettingsWindow : Window
         HotkeyHint.Visibility = Visibility.Collapsed;
     }
 
+    private void AutoClearCheckBox_Changed(object sender, RoutedEventArgs e)
+    {
+        AutoClearSecondsTextBox.IsEnabled = AutoClearCheckBox.IsChecked == true;
+    }
+
     private void SaveButton_Click(object sender, RoutedEventArgs e)
     {
         _settingsService.Settings.HotkeyModifiers = _pendingModifiers;
         _settingsService.Settings.HotkeyKey = _pendingKey;
         _settingsService.Settings.KeepLineBreaks = KeepLineBreaksCheckBox.IsChecked == true;
+
+        // Parse clipboard auto-clear
+        if (AutoClearCheckBox.IsChecked == true
+            && int.TryParse(AutoClearSecondsTextBox.Text, out var seconds)
+            && seconds > 0)
+        {
+            _settingsService.Settings.ClipboardAutoClearSeconds = seconds;
+        }
+        else
+        {
+            _settingsService.Settings.ClipboardAutoClearSeconds = 0;
+        }
 
         var startupChanged =
             _settingsService.Settings.LaunchOnStartup != (LaunchOnStartupCheckBox.IsChecked == true);
@@ -74,7 +97,16 @@ public partial class SettingsWindow : Window
             _settingsService.SetLaunchOnStartup(LaunchOnStartupCheckBox.IsChecked == true);
 
         _settingsService.Save();
-        _hotkeyService.Register(_pendingModifiers, _pendingKey);
+
+        var registered = _hotkeyService.Register(_pendingModifiers, _pendingKey);
+        if (!registered)
+        {
+            System.Windows.MessageBox.Show(
+                $"Could not register {FormatHotkey(_pendingModifiers, _pendingKey)}. Another app may be using it.",
+                "K-Lite", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return; // Keep window open so user can pick a different hotkey
+        }
+
         Close();
     }
 
